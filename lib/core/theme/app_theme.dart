@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 
-class Theme{
+class AppTheme{
   static ThemeData get lightTheme{
     return ThemeData(
       useMaterial3: true,
@@ -19,8 +19,8 @@ class Theme{
       textTheme: GoogleFonts.poppinsTextTheme(),
 
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.cream,
-        foregroundColor: AppColors.primary,
+        backgroundColor: AppColors.primary,
+        foregroundColor: AppColors.white,
         elevation: 0,
       ),
     );
