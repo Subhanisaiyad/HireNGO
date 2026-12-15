@@ -4,6 +4,9 @@ import 'package:provider/provider.dart';
 import '../controllers/splash_controller.dart';
 import '../core/theme/app_colors.dart';
 
+import 'welcome_screen.dart';
+import 'opportunity_feed_screen.dart';
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -33,13 +36,33 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     animationController.forward();
 
     WidgetsBinding.instance.addPostFrameCallback((callback){
-      SplashController splashController = Provider.of<SplashController>(context,listen: false);
-
-      splashController.initialize();
+      initializeApp();
     });
   }
 
-    @override
+  Future<void> initializeApp() async{
+
+    SplashController splashController = Provider.of<SplashController>(context,listen: false);
+
+    await Future.delayed(const Duration(seconds: 4));
+    if(!mounted){
+      return;
+    }
+
+    if(splashController.isLoggedIn){
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context){
+        return const OpportunityFeedScreen();
+      }));
+    }
+    else{
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context){
+        return const WelcomeScreen();
+      }));
+    }
+  }
+
+
+  @override
     void dispose() {
       animationController.dispose();
       super.dispose();
@@ -47,19 +70,20 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
     @override
     Widget build(BuildContext context) {
-      Icon logoIcon = const Icon(
-        Icons.volunteer_activism,
-        size: 90,
-        color: AppColors.emerald,
+      Image logoImage = Image.asset(
+        'assets/images/hirengo_logo.png',
+        width: 250,
+        height: 250,
+        fit: BoxFit.contain,
       );
 
-      Text appName = const Text('HireNGO',
+      Text appName = const Text('Your Work. Their Hope.',
           style: TextStyle(fontSize: 32,
               fontWeight: FontWeight.bold,
               color: AppColors.white));
 
       Column logoColumn = Column(mainAxisAlignment: MainAxisAlignment.center,
-          children: [logoIcon, const SizedBox(height: 15), appName]);
+          children: [logoImage, const SizedBox(height: 15), appName]);
 
       FadeTransition fadeTransition = FadeTransition(
         opacity: fadeAnimation, child: logoColumn,);

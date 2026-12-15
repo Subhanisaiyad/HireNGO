@@ -12,7 +12,7 @@ class OpportunityFeedScreen extends StatelessWidget {
   {
     AppBar appBar = AppBar(title: const Text("Opportunity Feed"));
 
-    Text screentxt = const Text("Welcome to HireGo Opportunity Feed",textAlign: TextAlign.center,
+    Text screentxt = const Text("Welcome to HireNGo Opportunity Feed",textAlign: TextAlign.center,
       style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold,color: AppColors.primary));
 
     Center center = Center(child: screentxt,);
