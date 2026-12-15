@@ -78,7 +78,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
       );
 
       Text appName = const Text('Your Work. Their Hope.',
-          style: TextStyle(fontSize: 32,
+          style: TextStyle(fontSize: 28,
               fontWeight: FontWeight.bold,
               color: AppColors.white));
 
