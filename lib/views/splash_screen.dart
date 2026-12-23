@@ -7,6 +7,7 @@ import '../core/theme/app_colors.dart';
 import 'welcome_screen.dart';
 import 'opportunity_feed_screen.dart';
 
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -43,6 +44,8 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   Future<void> initializeApp() async{
 
     SplashController splashController = Provider.of<SplashController>(context,listen: false);
+
+    await splashController.initialize();
 
     await Future.delayed(const Duration(seconds: 4));
     if(!mounted){

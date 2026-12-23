@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../services/connectivity_service.dart';
-import '../services/storage_service.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
-class SplashController extends ChangeNotifier{
+class SplashController extends ChangeNotifier
+{
 
   ConnectivityService connectivityService = ConnectivityService();
-
-  StorageService storageService = StorageService();
 
   bool isConnected = true;
   bool isLoggedIn = false;
@@ -16,14 +15,8 @@ class SplashController extends ChangeNotifier{
 
     isConnected = await connectivityService.checkConnection();
 
-    String? token = await storageService.getToken();
+    isLoggedIn = FirebaseAuth.instance.currentUser != null;
 
-    if(token !=null && token.isNotEmpty){
-      isLoggedIn = true;
-    }
-    else{
-      isLoggedIn = false;
-    }
      notifyListeners();
   }
 }

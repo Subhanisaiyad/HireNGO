@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../core/theme/app_colors.dart';
-import 'opportunity_feed_screen.dart';
+
+import 'auth/login_screen.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
@@ -104,13 +105,13 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           children: [
             TextButton(onPressed:() {
               Navigator.pushReplacement(context,MaterialPageRoute(builder: (context){
-                return const OpportunityFeedScreen();
+                return const LoginScreen();
               }));
             },child: const Text('Skip')),
 
             ElevatedButton(onPressed: (){
               Navigator.pushReplacement(context, MaterialPageRoute(builder: (context){
-                return const OpportunityFeedScreen();
+                return const LoginScreen();
               }));
             },
             style: ElevatedButton.styleFrom(
