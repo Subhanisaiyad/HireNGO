@@ -6,6 +6,7 @@ import '../core/theme/app_colors.dart';
 
 import 'welcome_screen.dart';
 import 'opportunity_feed_screen.dart';
+import 'role_router.dart';
 
 
 class SplashScreen extends StatefulWidget {
@@ -54,7 +55,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
     if(splashController.isLoggedIn){
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (context){
-        return const OpportunityFeedScreen();
+        return const RoleRouter();
       }));
     }
     else{

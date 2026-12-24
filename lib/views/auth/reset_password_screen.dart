@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/widgets/custom_text_field.dart';
 import '../../core/widgets/validators.dart';
 import '../../services/auth_service.dart';
+import '../../core/widgets/error_message.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key});
@@ -34,8 +35,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
     try{
       await AuthService().resetPassword(emailCtrl.text.trim());
     }
-    on FirebaseException catch(e){
-      message = e.message ?? 'Could Not Send Reset Link';
+    catch(e){
+      message = ErrorMessage.from(e);
     }
     
     if(!mounted) return;

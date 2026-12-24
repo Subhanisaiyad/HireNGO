@@ -6,8 +6,9 @@ import 'package:hirengo/views/auth/reset_password_screen.dart';
 
 import '../../core/widgets/custom_text_field.dart';
 import '../../core/widgets/loading_widget.dart';
-import '../opportunity_feed_screen.dart';
+import '../role_router.dart';
 import 'register_screen.dart';
+import '../../core/widgets/error_message.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -43,15 +44,15 @@ class _LoginScreenState extends State<LoginScreen>
       await AuthService().login(emailctrl.text.trim(), passctrl.text);
       if(!mounted) return;
       Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context){
-        return const OpportunityFeedScreen();
+        return const RoleRouter();
       }),(route)=> false);
     }
-    on FirebaseException catch(e){
+    catch(e){
       if(!mounted) return;
       setState(() {
         isLoading = false;
       });
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message ?? 'Login Failed')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(ErrorMessage.from(e))));
     }
   }
 

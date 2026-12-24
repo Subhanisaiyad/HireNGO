@@ -7,6 +7,7 @@ import '../core/widgets/loading_widget.dart';
 import '../core/widgets/validators.dart';
 import '../models/user_model.dart';
 import '../services/auth_service.dart';
+import '../../core/widgets/error_message.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -52,7 +53,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     }
     on FirebaseException catch(e){
       if(!mounted) return;
-      showMessage(e.message ?? 'Could Not Load Profile');
+      showMessage(ErrorMessage.from(e));
     }
     setState(() {
       isLoading = false;
@@ -70,7 +71,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     }
     on FirebaseException catch(e){
       if(!mounted) return;
-      showMessage(e.message ?? 'Could Not Update Profile');
+      showMessage(ErrorMessage.from(e));
     }
   }
   

@@ -5,7 +5,8 @@ import '../../core/widgets/custom_text_field.dart';
 import '../../core/widgets/loading_widget.dart';
 import '../../core/widgets/validators.dart';
 import '../../services/auth_service.dart';
-import '../opportunity_feed_screen.dart';
+import '../role_router.dart';
+import '../../core/widgets/error_message.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -47,15 +48,15 @@ class _RegisterScreenState extends State<RegisterScreen>
           phoneCtrl.text.trim(), passCtrl.text);
       if(!mounted) return;
       Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context){
-        return const OpportunityFeedScreen();
+        return const RoleRouter();
       }), (route) => false);
     }
-    on FirebaseException catch(e){
+    catch(e){
       if(!mounted) return;
       setState(() {
         isLoading = false;
       });
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message ?? 'Registration Failed')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(ErrorMessage.from(e))));
     }
   }
 

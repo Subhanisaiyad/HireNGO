@@ -41,10 +41,18 @@ class AuthService {
   }
   
   Future<void> updateProfile(String name, String phone) async{
-    await users.doc(auth.currentUser!.uid).update({'name':name,'phone':phone});
+    await users.doc(auth.currentUser!.uid).update({'name':name,'phone':phone}).timeout(const Duration(seconds: 10));
   }
 
   Future<void> logout() async{
     await auth.signOut();
+  }
+  Stream<List<UserModel>> getUsers(){
+    return users.snapshots().map((snapshot) => snapshot.docs
+      .map((document) => UserModel.fromMap(document.id, document.data())).toList());
+  }
+
+  Future<void> updateStatus(String uid, String status) async{
+    await users.doc(uid).update({'status':status}).timeout(const Duration(seconds: 10));
   }
 }
